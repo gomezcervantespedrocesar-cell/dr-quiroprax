@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Quiroprax | Fisioterapia y Rehabilitación</title>
+<meta name="description" content="Dr. Quiroprax. Consultorio de fisioterapia, rehabilitación y bienestar físico.">
+
+<style>
+:root {
+    --azul: #123b5d;
+    --azul-claro: #1976a8;
+    --verde: #37b6a0;
+    --fondo: #f4f9fc;
+    --blanco: #fff;
+    --texto: #354657;
+    --borde: #d5e1e9;
+    --rojo-dolor: #e53935;
+    --naranja-dolor: #fb8c00;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--texto);
+    background: var(--blanco);
+    line-height: 1.6;
+}
+
+/* ENCABEZADO */
+
+header {
+    background: white;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 15px #00000010;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--azul);
+    text-decoration: none;
+}
+
+.logo svg {
+    width: 55px;
+    height: 55px;
+}
+
+.logo h1 {
+    font-size: 25px;
+}
+
+.logo span {
+    color: var(--verde);
+}
+
+.logo small {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+nav a {
+    color: var(--azul);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.boton {
+    display: inline-block;
+    background: var(--verde);
+    color: white;
+    padding: 13px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.boton:hover {
+    background: #2da08c;
+}
+
+/* PORTADA */
+
+.portada {
+    min-height: 580px;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, #092c47ed, #092c4740),
+        url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1800&q=85")
+        center/cover no-repeat;
+    color: white;
+}
+
+.portada-contenido {
+    max-width: 650px;
+}
+
+.etiqueta {
+    color: #168d80;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.portada .etiqueta {
+    color: #79ead7;
+}
+
+.portada h2 {
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.12;
+    margin: 20px 0;
+}
+
+.portada p {
+    font-size: 18px;
+    margin-bottom: 28px;
+}
+
+/* SECCIONES */
+
+section {
+    padding: 75px 8%;
+}
+
+.titulo-seccion {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.titulo-seccion h2 {
+    color: var(--azul);
+    font-size: 34px;
+}
+
+/* NOSOTROS */
+
+.nosotros {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.nosotros img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 22px;
+}
+
+.nosotros h2 {
+    color: var(--azul);
+    font-size: 34px;
+    margin-bottom: 18px;
+}
+
+.nosotros p {
+    margin-bottom: 15px;
+}
+
+.lista {
+    list-style: none;
+    margin: 20px 0;
+}
+
+.lista li {
+    margin-bottom: 12px;
+}
+
+.lista li::before {
+    content: "✓ ";
+    color: var(--verde);
+    font-weight: bold;
+}
+
+/* SERVICIOS */
+
+.servicios,
+.citas {
+    background: var(--fondo);
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.tarjeta {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #173a5310;
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.tarjeta-contenido {
+    padding: 24px;
+}
+
+.tarjeta h3 {
+    color: var(--azul);
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+/* BENEFICIOS */
+
+.beneficios {
+    background: var(--azul);
+    color: white;
+    text-align: center;
+}
+
+.beneficios h2 {
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.beneficios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.beneficio {
+    padding: 15px;
+}
+
+.beneficio .icono {
+    font-size: 38px;
+}
+
+.beneficio h3 {
+    color: #79ead7;
+}
+
+/* CITAS */
+
+.citas-contenedor {
+    display: grid;
+    grid-template-columns: 0.85fr 1.35fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.citas-info h2 {
+    color: var(--azul);
+    font-size: 34px;
+}
+
+.dato {
+    margin-top: 20px;
+    padding: 15px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #173a5308;
+}
+
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #173a5310;
+}
+
+form h3 {
+    color: var(--azul);
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.subseccion-form {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #e6eff5;
+}
+
+.subseccion-form h4 {
+    color: var(--azul);
+    font-size: 17px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+label {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input[type="text"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--verde);
+}
+
+.grid-dos-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* CALENDARIO INTERACTIVO */
+
+.calendario-box {
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 16px;
+    background: #fbfdfe;
+    margin-top: 10px;
+}
+
+.calendario-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.calendario-header button {
+    background: var(--azul);
+    color: white;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.calendario-header button:hover {
+    background: var(--azul-claro);
+}
+
+.calendario-mes {
+    font-weight: bold;
+    color: var(--azul);
+    text-transform: capitalize;
+    font-size: 16px;
+}
+
+.calendario-leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    margin-bottom: 12px;
+    color: #55687a;
+}
+
+.leyenda-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.punto-estado {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.estado-disponible { background: #37b6a0; }
+.estado-parcial { background: #f59e0b; }
+.estado-lleno { background: #ef4444; }
+.estado-cerrado { background: #cbd5e1; }
+
+.calendario-dias-semana {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: bold;
+    font-size: 12px;
+    color: var(--azul-claro);
+    margin-bottom: 6px;
+}
+
+.calendario-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.dia-celda {
+    aspect-ratio: 1 / 1;
+    border: 1px solid #e2ecf2;
+    border-radius: 8px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.15s;
+}
+
+.dia-celda:hover:not(:disabled) {
+    border-color: var(--azul-claro);
+    transform: translateY(-1px);
+}
+
+.dia-celda .indicador {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-top: 3px;
+}
+
+.dia-celda.parcial {
+    background: #fffbeb;
+    border-color: #fde68a;
+}
+
+.dia-celda.lleno {
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #fecaca;
+    cursor: not-allowed;
+}
+
+.dia-celda.deshabilitado {
+    background: #f1f5f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+    border-color: transparent;
+}
+
+.dia-celda.seleccionado {
+    background: var(--azul) !important;
+    color: white !important;
+    border-color: var(--azul) !important;
+}
+
+.dia-celda.vacio {
+    border: none;
+    background: transparent;
+    cursor: default;
+}
+
+/* HORARIOS DISPONIBLES */
+
+.horarios-contenedor {
+    margin-top: 15px;
+}
+
+.horarios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.hora-btn {
+    padding: 9px 6px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background: white;
+    color: var(--azul);
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.hora-btn:hover:not(:disabled) {
+    border-color: var(--verde);
+    background: #eefaf7;
+}
+
+.hora-btn.ocupada {
+    background: #f1f5f9;
+    color: #94a3b8;
+    text-decoration: line-through;
+    cursor: not-allowed;
+    border-color: #e2e8f0;
+}
+
+.hora-btn.seleccionada {
+    background: var(--verde);
+    color: white;
+    border-color: var(--verde);
+}
+
+/* MAPA ANATÓMICO DEL CUERPO HUMANO */
+
+.cuerpo-contenedor {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 20px;
+    background: #fbfdfe;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 10px;
+    align-items: center;
+}
+
+.cuerpo-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.vista-controles {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+    background: #e6eff5;
+    padding: 4px;
+    border-radius: 20px;
+}
+
+.vista-btn {
+    border: none;
+    background: transparent;
+    padding: 6px 14px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--azul);
+    cursor: pointer;
+}
+
+.vista-btn.activa {
+    background: var(--azul);
+    color: white;
+}
+
+.svg-wrapper {
+    position: relative;
+    width: 190px;
+    height: 360px;
+    background: white;
+    border: 1px solid #e2ecf2;
+    border-radius: 12px;
+    cursor: crosshair;
+    user-select: none;
+    box-shadow: inset 0 0 10px #123b5d08;
+}
+
+.svg-wrapper svg {
+    width: 100%;
+    height: 100%;
+}
+
+.zona-cuerpo {
+    fill: #d9e8f2;
+    stroke: #7fa3bd;
+    stroke-width: 1.5;
+    transition: fill 0.2s;
+}
+
+.zona-cuerpo:hover {
+    fill: #bde0f5;
+}
+
+.marcador-dolor {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(229, 57, 53, 0.85);
+    border: 2px solid white;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    pointer-events: none;
+    animation: pulsoDolor 1.5s infinite;
+}
+
+@keyframes pulsoDolor {
+    0% { box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.6); }
+    70% { box-shadow: 0 0 0 8px rgba(229, 57, 53, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(229, 57, 53, 0); }
+}
+
+.cuerpo-detalles {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.instruccion-cuerpo {
+    font-size: 13px;
+    color: #55687a;
+    background: #eef7fb;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border-left: 4px solid var(--azul-claro);
+}
+
+.lista-zonas-seleccionadas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 34px;
+}
+
+.chip-zona {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.chip-zona button {
+    background: none;
+    border: none;
+    color: #991b1b;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* ESCALA DE DOLOR */
+
+.escala-dolor-box {
+    background: white;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--borde);
+}
+
+.escala-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.badge-dolor {
+    padding: 3px 10px;
+    border-radius: 12px;
+    color: white;
+    font-size: 12px;
+    background: #37b6a0;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--azul);
+    cursor: pointer;
+}
+
+.escala-etiquetas {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+form .boton {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.aviso {
+    font-size: 12px;
+    color: #627181;
+    margin-top: 12px;
+}
+
+.estado-cita {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 10px;
+    background: #e8f8f3;
+    color: #145b4e;
+    border: 1px solid #b9e9dc;
+    font-size: 14px;
+}
+
+.estado-cita.error {
+    background: #fff1f0;
+    color: #8a2721;
+    border-color: #ffa39e;
+}
+
+.boton-secundario {
+    margin-top: 12px;
+    width: 100%;
+    background: var(--azul-claro);
+}
+
+.limpiar-borrador {
+    display: block;
+    margin: 12px auto 0;
+    border: 0;
+    background: transparent;
+    color: #627181;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background: #092c47;
+    color: white;
+    text-align: center;
+    padding: 30px 8%;
+}
+
+footer strong {
+    color: #79ead7;
+}
+
+/* ==============================
+   PANEL DE ACCESIBILIDAD
+============================== */
+
+.accesibilidad-controles {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 1000;
+    display: flex;
+    gap: 10px;
+}
+
+.accesibilidad-controles button {
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 3px 14px #0003;
+}
+
+.boton-accesibilidad,
+.boton-lectura {
+    background: #064875;
+    color: white;
+    border-radius: 30px;
+    padding: 13px 17px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.panel-accesibilidad {
+    position: fixed;
+    z-index: 1100;
+    right: 18px;
+    bottom: 82px;
+    width: min(610px, calc(100vw - 24px));
+    max-height: 80vh;
+    overflow: auto;
+    background: white;
+    border: 1px solid #d5ddea;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px #0004;
+    display: none;
+    color: #064875;
+}
+
+.panel-accesibilidad.abierto {
+    display: block;
+}
+
+.panel-cabecera {
+    background: #064875;
+    color: white;
+    padding: 15px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+}
+
+.panel-cabecera h2 {
+    font-size: 21px;
+}
+
+.cerrar-panel {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.panel-intro {
+    padding: 12px 18px;
+    font-size: 13px;
+}
+
+.opciones-accesibilidad {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 15px;
+}
+
+.opcion-accesibilidad {
+    min-height: 105px;
+    border: 1px solid #d4ddec;
+    border-radius: 7px;
+    background: white;
+    color: #064875;
+    padding: 12px 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    text-align: center;
+}
+
+.opcion-accesibilidad:hover,
+.opcion-accesibilidad.activa {
+    background: #e9f4fb;
+    border: 2px solid #0876b5;
+}
+
+.opcion-accesibilidad .icono {
+    font-size: 30px;
+}
+
+.panel-pie {
+    padding: 15px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.panel-pie button {
+    padding: 9px 14px;
+    border: 1px solid #064875;
+    border-radius: 20px;
+    background: white;
+    color: #064875;
+    cursor: pointer;
+}
+
+/* FUNCIONES DE ACCESIBILIDAD */
+
+body.alto-contraste {
+    background: black !important;
+    color: white !important;
+}
+
+body.alto-contraste * {
+    background-color: black !important;
+    color: white !important;
+    border-color: yellow !important;
+    box-shadow: none !important;
+}
+
+body.monocromatico {
+    filter: grayscale(1);
+}
+
+body.monocromo {
+    filter: grayscale(1) contrast(1.35);
+}
+
+body.fuente-legible,
+body.fuente-legible * {
+    font-family: Verdana, Arial, sans-serif !important;
+    letter-spacing: .04em !important;
+}
+
+body.modo-legible {
+    line-height: 2 !important;
+}
+
+body.resaltar-enlaces a {
+    outline: 3px solid orange !important;
+    text-decoration: underline !important;
+    font-weight: bold !important;
+}
+
+body.resaltar-encabezados h1,
+body.resaltar-encabezados h2,
+body.resaltar-encabezados h3 {
+    outline: 3px solid orange !important;
+    background: #fff4c2 !important;
+    color: #123b5d !important;
+}
+
+body.resaltar-elementos button,
+body.resaltar-elementos input,
+body.resaltar-elementos select,
+body.resaltar-elementos textarea,
+body.resaltar-elementos .tarjeta {
+    outline: 3px solid orange !important;
+}
+
+body.botones-grandes button,
+body.botones-grandes .boton {
+    font-size: 1.2em !important;
+    padding: 17px 24px !important;
+}
+
+body.texto-grande {
+    font-size: 1.2em !important;
+}
+
+body.lupa-activa :hover {
+    outline: 2px solid orange;
+}
+
+.etiqueta-alt {
+    display: none;
+    background: #fff4c2;
+    color: #123b5d;
+    padding: 5px 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+body.mostrar-alt .etiqueta-alt {
+    display: block;
+}
+
+body.silenciar-medios video,
+body.silenciar-medios audio {
+    display: none !important;
+}
+
+body.teclado-virtual-activo #tecladoVirtual {
+    display: block;
+}
+
+#tecladoVirtual {
+    display: none;
+    position: fixed;
+    z-index: 1200;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #eaf2f8;
+    border: 2px solid #064875;
+    border-radius: 12px;
+    padding: 10px;
+    max-width: 95vw;
+    box-shadow: 0 5px 25px #0004;
+}
+
+#tecladoVirtual .teclas {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+}
+
+#tecladoVirtual button {
+    padding: 9px 4px;
+    background: white;
+    border: 1px solid #789;
+    color: #123b5d;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.resumen-accesible {
+    display: none;
+    margin: 15px;
+    padding: 15px;
+    background: #eef7fb;
+    border-left: 5px solid #1976a8;
+    color: #123b5d;
+    border-radius: 8px;
+}
+
+.resumen-accesible.visible {
+    display: block;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    .citas-contenedor {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 850px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .nosotros {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .beneficios-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 620px) {
+    .cuerpo-contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-dos-col {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 560px) {
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .portada {
+        padding: 65px 7%;
+        min-height: 500px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .opciones-accesibilidad {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .accesibilidad-controles {
+        right: 8px;
+        bottom: 8px;
+    }
+
+    .boton-accesibilidad,
+    .boton-lectura {
+        font-size: 13px;
+        padding: 11px 13px;
+    }
+
+    .panel-accesibilidad {
+        right: 8px;
+        bottom: 70px;
+        max-height: 82vh;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+
+<header>
+    <a class="logo" href="#inicio">
+        <svg viewBox="0 0 100 100" role="img"
+             aria-label="Logo de Dr. Quiroprax">
+            <circle cx="50" cy="50" r="45"
+                    fill="none" stroke="#37b6a0" stroke-width="7"/>
+            <path d="M50 15 L69 34 L57 46 L69 58 L50 80
+                     L31 58 L43 46 L31 34 Z"
+                  fill="#123b5d"/>
+            <circle cx="50" cy="29" r="6" fill="white"/>
+        </svg>
+
+        <div>
+            <h1>Dr. <span>Quiroprax</span></h1>
+            <small>FISIOTERAPIA Y REHABILITACIÓN</small>
+        </div>
+    </a>
+
+    <nav aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#citas">Citas</a>
+    </nav>
+</header>
+
+<main id="contenidoPrincipal">
+
+<!-- PORTADA -->
+
+<section class="portada" id="inicio">
+    <div class="portada-contenido">
+        <span class="etiqueta">
+            Tu bienestar es nuestra prioridad
+        </span>
+
+        <h2>Recupera tu movimiento, mejora tu vida.</h2>
+
+        <p>
+            En Dr. Quiroprax te ayudamos a cuidar tu movilidad
+            y trabajar en tu recuperación mediante una atención
+            física personalizada.
+        </p>
+
+        <a class="boton" href="#citas">Agenda tu cita</a>
+    </div>
+</section>
+
+<!-- NOSOTROS -->
+
+<section class="nosotros" id="nosotros">
+
+    <img
+        src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=85"
+        alt="Profesional de la salud atendiendo a un paciente">
+
+    <div>
+        <span class="etiqueta">Conoce nuestro consultorio</span>
+
+        <h2>Atención enfocada en ti</h2>
+
+        <p>
+            En Dr. Quiroprax buscamos acompañarte en el cuidado
+            de tu salud física con una atención cercana y
+            enfocada en tus necesidades.
+        </p>
+
+        <p>
+            Cada persona es diferente. Por eso, la atención debe
+            considerar sus molestias, movilidad y objetivos
+            de recuperación.
+        </p>
+
+        <ul class="lista">
+            <li>Atención personalizada.</li>
+            <li>Orientación para recuperar movilidad.</li>
+            <li>Ejercicios adaptados a cada paciente.</li>
+            <li>Seguimiento de objetivos de rehabilitación.</li>
+        </ul>
+
+        <a class="boton" href="#citas">Solicitar información</a>
+    </div>
+</section>
+
+<!-- SERVICIOS -->
+
+<section class="servicios" id="servicios">
+
+    <div class="titulo-seccion">
+        <span class="etiqueta">Nuestros servicios</span>
+        <h2>¿Cómo podemos ayudarte?</h2>
+        <p>
+            Conoce algunas de las áreas de atención que puede
+            ofrecer nuestro consultorio.
+        </p>
+    </div>
+
+    <div class="tarjetas">
+
+        <article class="tarjeta">
+            <img
+                src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=85"
+                alt="Persona realizando ejercicios físicos">
+
+            <div class="tarjeta-contenido">
+                <h3>Rehabilitación física</h3>
+                <p>
+                    Ejercicios y actividades orientados a mejorar
+                    la movilidad y recuperar la función física.
+                </p>
+            </div>
+        </article>
+
+        <article class="tarjeta">
+            <img
+                src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=85"
+                alt="Persona realizando ejercicios de movilidad">
+
+            <div class="tarjeta-contenido">
+                <h3>Movilidad y flexibilidad</h3>
+                <p>
+                    Actividades guiadas para trabajar la
+                    flexibilidad, la postura y el movimiento.
+                </p>
+            </div>
+        </article>
+
+        <article class="tarjeta">
+            <img
+                src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=85"
+                alt="Entrenamiento y ejercicios físicos">
+
+            <div class="tarjeta-contenido">
+                <h3>Ejercicio terapéutico</h3>
+                <p>
+                    Ejercicios seleccionados por el profesional
+                    según las necesidades del paciente.
+                </p>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- BENEFICIOS -->
+
+<section class="beneficios">
+
+    <h2>Tu recuperación, paso a paso</h2>
+
+    <div class="beneficios-grid">
+
+        <div class="beneficio">
+            <div class="icono">🤝</div>
+            <h3>Atención personal</h3>
+            <p>Escuchamos tus necesidades y objetivos.</p>
+        </div>
+
+        <div class="beneficio">
+            <div class="icono">🩺</div>
+            <h3>Valoración profesional</h3>
+            <p>La atención se adapta a cada caso.</p>
+        </div>
+
+        <div class="beneficio">
+            <div class="icono">💚</div>
+            <h3>Bienestar integral</h3>
+            <p>Trabajamos contigo en el cuidado de tu movilidad.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CITAS -->
+
+<section class="citas" id="citas">
+
+    <div class="titulo-seccion">
+        <span class="etiqueta">Estamos para atenderte</span>
+        <h2>Agenda tu cita</h2>
+        <p>
+            Consulta la disponibilidad en el calendario, señala tus zonas de molestia
+            y prepara tu solicitud con el consultorio.
+        </p>
+    </div>
+
+    <div class="citas-contenedor">
+
+        <div class="citas-info">
+            <h2>Dr. Quiroprax</h2>
+
+            <p>
+                Da el primer paso para recibir orientación
+                sobre tus necesidades de fisioterapia.
+            </p>
+
+            <div class="dato">
+                <strong>📍 Dirección</strong>
+                <p>Av. Emiliano Zapata Núm. 54.</p>
+            </div>
+
+            <div class="dato">
+                <strong>📞 Teléfono</strong>
+                <p>+52 777 969 7298.</p>
+            </div>
+
+            <div class="dato">
+                <strong>🕒 Horario de atención</strong>
+                <p>
+                    Lunes a viernes: 9:00 a 18:00.<br>
+                    Sábado: 9:00 a 14:00.<br>
+                    Domingo: Cerrado.
+                </p>
+            </div>
+        </div>
+
+        <form id="formularioCita">
+
+            <h3>Solicitud de cita</h3>
+
+            <div class="grid-dos-col">
+                <div>
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" required placeholder="Ej. Ana López">
+                </div>
+                <div>
+                    <label for="telefono">Teléfono de contacto</label>
+                    <input type="tel" id="telefono" required placeholder="Ej. 777 123 4567">
+                </div>
+            </div>
+
+            <label for="servicio">Servicio de interés</label>
+            <select id="servicio" required>
+                <option value="">Selecciona una opción</option>
+                <option>Rehabilitación física</option>
+                <option>Movilidad y flexibilidad</option>
+                <option>Ejercicio terapéutico</option>
+                <option>Orientación general</option>
+            </select>
+
+            <!-- SECCIÓN 1: CALENDARIO Y HORARIOS -->
+            <div class="subseccion-form">
+                <h4>📅 1. Selecciona fecha y horario disponible</h4>
+
+                <div class="calendario-box">
+                    <div class="calendario-header">
+                        <button type="button" id="mesAnterior" aria-label="Mes anterior">◀</button>
+                        <span class="calendario-mes" id="tituloMes">Mes Año</span>
+                        <button type="button" id="mesSiguiente" aria-label="Mes siguiente">▶</button>
+                    </div>
+
+                    <div class="calendario-leyenda">
+                        <span class="leyenda-item"><i class="punto-estado estado-disponible"></i> Disponible</span>
+                        <span class="leyenda-item"><i class="punto-estado estado-parcial"></i> Con citas previas</span>
+                        <span class="leyenda-item"><i class="punto-estado estado-lleno"></i> Lleno</span>
+                        <span class="leyenda-item"><i class="punto-estado estado-cerrado"></i> No disponible</span>
+                    </div>
+
+                    <div class="calendario-dias-semana">
+                        <div>Dom</div><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div>
+                    </div>
+
+                    <div class="calendario-grid" id="calendarioGrid"></div>
+
+                    <div class="horarios-contenedor" id="contenedorHorarios" hidden>
+                        <label id="labelHorarios">Horarios disponibles:</label>
+                        <div class="horarios-grid" id="horariosGrid"></div>
+                    </div>
+                </div>
+
+                <!-- Campos ocultos para validación nativa y guardado -->
+                <input type="hidden" id="fecha" required>
+                <input type="hidden" id="hora" required>
+            </div>
+
+            <!-- SECCIÓN 2: MAPA CORPORAL Y MAGNITUD DE DOLOR -->
+            <div class="subseccion-form">
+                <h4>🧍 2. Indica la zona exacta e intensidad de tu dolor</h4>
+
+                <div class="cuerpo-contenedor">
+                    <div class="cuerpo-visual">
+                        <div class="vista-controles" role="group" aria-label="Vista del modelo humano">
+                            <button type="button" class="vista-btn activa" data-vista="frente">Frente</button>
+                            <button type="button" class="vista-btn" data-vista="espalda">Espalda</button>
+                        </div>
+
+                        <div class="svg-wrapper" id="mapaCuerpoWrapper" title="Haz clic sobre la zona donde sientes molestia">
+                            <!-- SVG DEL CUERPO HUMANO -->
+                            <svg id="svgCuerpo" viewBox="0 0 200 380" role="img" aria-label="Silueta anatómica para marcar zonas de dolor">
+                                <!-- Cabeza y Cuello -->
+                                <circle class="zona-cuerpo" data-zona="Cabeza / Rostro" cx="100" cy="34" r="22" />
+                                <rect class="zona-cuerpo" data-zona="Cuello / Cervicales" x="90" y="55" width="20" height="18" rx="4" />
+
+                                <!-- Hombros -->
+                                <circle class="zona-cuerpo" data-zona="Hombro izquierdo (vista)" cx="62" cy="84" r="14" />
+                                <circle class="zona-cuerpo" data-zona="Hombro derecho (vista)" cx="138" cy="84" r="14" />
+
+                                <!-- Torso superior (Pecho / Espalda alta) -->
+                                <path class="zona-cuerpo" data-zona="Pecho / Espalda alta (Dorsal)" d="M68 74 L132 74 L126 135 L74 135 Z" />
+
+                                <!-- Abdomen / Zona Lumbar -->
+                                <path class="zona-cuerpo" data-zona="Abdomen / Zona Lumbar" d="M74 135 L126 135 L122 182 L78 182 Z" />
+
+                                <!-- Cadera / Pelvis / Glúteos -->
+                                <path class="zona-cuerpo" data-zona="Cadera / Pelvis / Glúteos" d="M76 182 L124 182 L130 212 L70 212 Z" />
+
+                                <!-- Brazos y Antebrazos -->
+                                <rect class="zona-cuerpo" data-zona="Brazo / Codo (lado izq. pantalla)" x="44" y="88" width="16" height="52" rx="8" transform="rotate(8 52 114)" />
+                                <rect class="zona-cuerpo" data-zona="Antebrazo / Muñeca (lado izq. pantalla)" x="36" y="140" width="14" height="52" rx="7" transform="rotate(10 43 166)" />
+
+                                <rect class="zona-cuerpo" data-zona="Brazo / Codo (lado der. pantalla)" x="140" y="88" width="16" height="52" rx="8" transform="rotate(-8 148 114)" />
+                                <rect class="zona-cuerpo" data-zona="Antebrazo / Muñeca (lado der. pantalla)" x="150" y="140" width="14" height="52" rx="7" transform="rotate(-10 157 166)" />
+
+                                <!-- Muslos -->
+                                <rect class="zona-cuerpo" data-zona="Muslo (lado izq. pantalla)" x="71" y="212" width="24" height="72" rx="10" />
+                                <rect class="zona-cuerpo" data-zona="Muslo (lado der. pantalla)" x="105" y="212" width="24" height="72" rx="10" />
+
+                                <!-- Rodillas -->
+                                <circle class="zona-cuerpo" data-zona="Rodilla (lado izq. pantalla)" cx="83" cy="290" r="11" />
+                                <circle class="zona-cuerpo" data-zona="Rodilla (lado der. pantalla)" cx="117" cy="290" r="11" />
+
+                                <!-- Pantorrillas / Tobillos -->
+                                <rect class="zona-cuerpo" data-zona="Pantorrilla / Tobillo (lado izq. pantalla)" x="73" y="301" width="20" height="65" rx="9" />
+                                <rect class="zona-cuerpo" data-zona="Pantorrilla / Tobillo (lado der. pantalla)" x="107" y="301" width="20" height="65" rx="9" />
+
+                                <!-- Línea guía central sutil (Columna / Esternón) -->
+                                <line x1="100" y1="60" x2="100" y2="195" stroke="#5b829e" stroke-width="1" stroke-dasharray="3,3" pointer-events="none" />
+                            </svg>
+                            <!-- Aquí se insertan dinámicamente los puntos rojos marcados -->
+                        </div>
+                    </div>
+
+                    <div class="cuerpo-detalles">
+                        <p class="instruccion-cuerpo">
+                            <strong>Toca o haz clic</strong> directamente sobre la silueta humana para marcar el punto exacto de dolor. Puedes agregar varios puntos y cambiar entre <em>Frente</em> y <em>Espalda</em>.
+                        </p>
+
+                        <div>
+                            <label>Zonas marcadas:</label>
+                            <div class="lista-zonas-seleccionadas" id="listaZonas">
+                                <span style="font-size: 13px; color: #8294a5;">Ninguna zona marcada aún.</span>
+                            </div>
+                        </div>
+
+                        <div class="escala-dolor-box">
+                            <div class="escala-header">
+                                <label for="nivelDolor" style="margin:0;">Magnitud del dolor:</label>
+                                <span class="badge-dolor" id="textoDolor">3 / 10 - Leve</span>
+                            </div>
+                            <input type="range" id="nivelDolor" min="1" max="10" value="3">
+                            <div class="escala-etiquetas">
+                                <span>1 (Mínimo)</span>
+                                <span>5 (Moderado)</span>
+                                <span>10 (Insoportable)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <label for="comentarios">Comentarios adicionales</label>
+            <textarea id="comentarios" rows="3" placeholder="Describe brevemente desde cuándo tienes la molestia o si realizas algún deporte..."></textarea>
+
+            <button type="submit" class="boton">
+                Preparar solicitud de cita
+            </button>
+
+            <p class="aviso">
+                Tus datos se guardan automáticamente en este dispositivo.
+                La cita se confirma cuando el consultorio responda.
+            </p>
+
+            <div id="estadoCita"
+                 class="estado-cita"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+            </div>
+
+            <button type="button"
+                    id="continuarCita"
+                    class="boton boton-secundario"
+                    hidden>
+                Continuar con WhatsApp
+            </button>
+
+            <button type="button"
+                    id="limpiarBorrador"
+                    class="limpiar-borrador"
+                    hidden>
+                Limpiar mis datos guardados
+            </button>
+
+        </form>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p><strong>Dr. Quiroprax</strong></p>
+    <p>Fisioterapia, rehabilitación y bienestar físico.</p>
+    <p>© <span id="anio"></span> Dr. Quiroprax.</p>
+</footer>
+
+<!-- BOTONES DE ACCESIBILIDAD Y LECTURA -->
+
+<div class="accesibilidad-controles">
+
+    <button class="boton-lectura"
+            id="botonLectura"
+            type="button">
+        🔊 Leer página
+    </button>
+
+    <button class="boton-accesibilidad"
+            id="abrirAccesibilidad"
+            type="button"
+            aria-expanded="false">
+        ♿ Accesibilidad
+    </button>
+
+</div>
+
+<!-- PANEL DE ACCESIBILIDAD -->
+
+<aside class="panel-accesibilidad"
+       id="panelAccesibilidad"
+       aria-label="Opciones de accesibilidad">
+
+    <div class="panel-cabecera">
+        <h2>Accesibilidad</h2>
+
+        <button class="cerrar-panel"
+                id="cerrarAccesibilidad"
+                type="button">
+            ×
+        </button>
+    </div>
+
+    <p class="panel-intro">
+        Selecciona una herramienta para adaptar la página
+        a tus necesidades.
+    </p>
+
+    <div class="opciones-accesibilidad">
+
+        <button class="opcion-accesibilidad"
+                data-toggle="alto-contraste">
+            <span class="icono">☼</span>
+            Contraste alto claro
+        </button>
+
+        <button class="opcion-accesibilidad"
+                data-toggle="monocromatico">
+            <span class="icono">◐</span>
+            Monocromático
+        </button>
+
+        <button class="opcion-accesibilidad"
+                data-toggle="monocromo">
+            <span class="icono">◉</span>
+            Monocromo
+        </button>
+
+        <button class="opcion-accesibilidad"
+                data-toggle="lupa-activa">
+            <span class="icono">🔎</span>
+            Lupa
+        </button>
+
+        <button class="opcion-accesibilidad"
+                data-toggle="fuente-legible">
+            <span class="icono">A</span>
+            Fuente legible
+        </button>
+
+        <button class="opcion-accesibilidad"
+                data-action="descripciones">
+            <span class="icono">▣</span>
+            Descripciones de imágenes
+        </button>
+
+        <button class="opcion-accesibilidad"
+                data-toggle="resaltar-enlaces">
+            <span class="icono">🔗</span>
+            Resaltar enlaces
+        </button>
+
+        <button class="opcion-accesibilidad"
+                data-toggle="resaltar-encabezados">
+            <span class="icono">H</span>
+            Resaltar encabezados
+        </button>
+
+        <button class="opcion-accesibilidad"
+                data-toggle="resaltar-elementos">
+            <span class="icono">▱</span>
+            Resaltar elementos
+        </button>
+
+        <button class="opcion-accesibilidad"
+                data-toggle="botones-grandes">
+            <span class="icono">⛶</span>
+            Botones para ampliar
+        </button>
+
+        <button class="opcion-accesibilidad"
+                data-toggle="modo-legible">
+            <span class="icono">▤</span>
+            Modo legible
+        </button>
+
+        <button class="opcion-accesibilidad"
+                data-toggle="texto-grande">
+            <span class="icono">A+</span>
+            Lupa de texto
+        </button>
+
+        <button class="opcion-accesibilidad"
+                data-action="silenciar">
+            <span class="icono">🔇</span>
+            Silenciar medios
+        </button>
+
+        <button class="opcion-accesibilidad"
+                data-action="resumen">
+            <span class="icono">▤</span>
+            Resumen de página
+        </button>
+
+        <button class="opcion-accesibilidad"
+                data-action="teclado">
+            <span class="icono">⌨</span>
+            Teclado virtual
+        </button>
+
+    </div>
+
+    <div id="resumenAccesible"
+         class="resumen-accesible"
+         aria-live="polite">
+    </div>
+
+    <div class="panel-pie">
+        <button type="button" id="restablecerAccesibilidad">
+            Restablecer opciones
+        </button>
+
+        <button type="button" id="detenerLectura">
+            Detener lectura
+        </button>
+    </div>
+
+</aside>
+
+<!-- TECLADO VIRTUAL -->
+
+<div id="tecladoVirtual">
+    <div class="teclas">
+        <button>1</button><button>2</button>
+        <button>3</button><button>4</button>
+        <button>5</button><button>6</button>
+        <button>7</button><button>8</button>
+        <button>9</button><button>0</button>
+
+        <button>Q</button><button>W</button>
+        <button>E</button><button>R</button>
+        <button>T</button><button>Y</button>
+        <button>U</button><button>I</button>
+        <button>O</button><button>P</button>
+
+        <button>A</button><button>S</button>
+        <button>D</button><button>F</button>
+        <button>G</button><button>H</button>
+        <button>J</button><button>K</button>
+        <button>L</button><button>⌫</button>
+
+        <button>Z</button><button>X</button>
+        <button>C</button><button>V</button>
+        <button>B</button><button>N</button>
+        <button>M</button>
+        <button data-space="true">Espacio</button>
+        <button data-close="true">Cerrar</button>
+    </div>
+</div>
+
+<script>
+// AÑO AUTOMÁTICO
+document.getElementById("anio").textContent = new Date().getFullYear();
+
+// ==========================================
+// 1. LÓGICA DEL CALENDARIO Y HORARIOS
+// ==========================================
+
+const hoy = new Date();
+hoy.setHours(0, 0, 0, 0);
+
+let mesActual = hoy.getMonth();
+let anioActual = hoy.getFullYear();
+
+const calendarioGrid = document.getElementById("calendarioGrid");
+const tituloMes = document.getElementById("tituloMes");
+const contenedorHorarios = document.getElementById("contenedorHorarios");
+const horariosGrid = document.getElementById("horariosGrid");
+const labelHorarios = document.getElementById("labelHorarios");
+const inputFecha = document.getElementById("fecha");
+const inputHora = document.getElementById("hora");
+
+const CLAVE_RESERVAS_SIMULADAS = "drQuiroprax_citasOcupadas_v1";
+
+// Horarios base según día de la semana
+const HORARIOS_SEMANA = ["09:00", "10:00", "11:00", "12:00", "13:00", "15:00", "16:00", "17:00"];
+const HORARIOS_SABADO = ["09:00", "10:00", "11:00", "12:00", "13:00"];
+
+// Generar agenda ocupada de ejemplo + citas guardadas en localStorage
+function obtenerCitasOcupadas() {
+    let guardadas = {};
+    try {
+        guardadas = JSON.parse(localStorage.getItem(CLAVE_RESERVAS_SIMULADAS)) || {};
+    } catch (e) {
+        guardadas = {};
+    }
+
+    // Simular citas ya agendadas en los próximos días para demostración realista
+    const manana = new Date(hoy);
+    manana.setDate(hoy.getDate() + 1);
+    const fechaManana = formatearFechaISO(manana);
+
+    const pasadoManana = new Date(hoy);
+    pasadoManana.setDate(hoy.getDate() + 2);
+    const fechaPasado = formatearFechaISO(pasadoManana);
+
+    const diaLleno = new Date(hoy);
+    diaLleno.setDate(hoy.getDate() + 4);
+    if (diaLleno.getDay() === 0) diaLleno.setDate(diaLleno.getDate() + 1);
+    const fechaLlena = formatearFechaISO(diaLleno);
+
+    const baseSimulada = {
+        [fechaManana]: ["10:00", "12:00", "16:00"],
+        [fechaPasado]: ["09:00", "11:00"],
+        [fechaLlena]: [...HORARIOS_SEMANA] // Día completamente lleno
+    };
+
+    // Combinar base simulada con las reservadas por el usuario
+    for (const [f, horas] of Object.entries(guardadas)) {
+        baseSimulada[f] = Array.from(new Set([...(baseSimulada[f] || []), ...horas]));
+    }
+
+    return baseSimulada;
+}
+
+function formatearFechaISO(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+    const d = String(dateObj.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+}
+
+function obtenerHorariosDelDia(diaSemana) {
+    if (diaSemana === 0) return []; // Domingo cerrado
+    if (diaSemana === 6) return HORARIOS_SABADO;
+    return HORARIOS_SEMANA;
+}
+
+function renderizarCalendario() {
+    calendarioGrid.innerHTML = "";
+
+    const primerDiaMes = new Date(anioActual, mesActual, 1);
+    const ultimoDiaMes = new Date(anioActual, mesActual + 1, 0);
+    const nombreMes = primerDiaMes.toLocaleDateString("es-MX", { month: "long", year: "numeric" });
+    tituloMes.textContent = nombreMes;
+
+    const citasOcupadas = obtenerCitasOcupadas();
+    const diaSemanaInicio = primerDiaMes.getDay();
+
+    // Celdas vacías previas al día 1
+    for (let i = 0; i < diaSemanaInicio; i++) {
+        const vacio = document.createElement("div");
+        vacio.className = "dia-celda vacio";
+        calendarioGrid.appendChild(vacio);
+    }
+
+    for (let dia = 1; dia <= ultimoDiaMes.getDate(); dia++) {
+        const fechaCelda = new Date(anioActual, mesActual, dia);
+        const fechaISO = formatearFechaISO(fechaCelda);
+        const diaSemana = fechaCelda.getDay();
+
+        const btnDia = document.createElement("button");
+        btnDia.type = "button";
+        btnDia.className = "dia-celda";
+        btnDia.textContent = dia;
+
+        const indicador = document.createElement("span");
+        indicador.className = "indicador";
+
+        const horariosTotales = obtenerHorariosDelDia(diaSemana);
+        const ocupados = citasOcupadas[fechaISO] || [];
+
+        if (fechaCelda < hoy || diaSemana === 0) {
+            btnDia.disabled = true;
+            btnDia.classList.add("deshabilitado");
+            indicador.classList.add("estado-cerrado");
+            btnDia.title = diaSemana === 0 ? "Domingo cerrado" : "Fecha pasada";
+        } else if (ocupados.length >= horariosTotales.length) {
+            btnDia.disabled = true;
+            btnDia.classList.add("lleno");
+            indicador.classList.add("estado-lleno");
+            btnDia.title = "Sin horarios disponibles";
+        } else if (ocupados.length > 0) {
+            btnDia.classList.add("parcial");
+            indicador.classList.add("estado-parcial");
+            btnDia.title = `${horariosTotales.length - ocupados.length} horarios disponibles`;
+        } else {
+            indicador.classList.add("estado-disponible");
+            btnDia.title = "Todos los horarios disponibles";
+        }
+
+        if (inputFecha.value === fechaISO) {
+            btnDia.classList.add("seleccionado");
+        }
+
+        btnDia.appendChild(indicador);
+
+        btnDia.addEventListener("click", () => {
+            inputFecha.value = fechaISO;
+            inputHora.value = "";
+            renderizarCalendario();
+            renderizarHorarios(fechaISO, diaSemana);
+            guardarAvance();
+        });
+
+        calendarioGrid.appendChild(btnDia);
+    }
+}
+
+function renderizarHorarios(fechaISO, diaSemana) {
+    const horariosTotales = obtenerHorariosDelDia(diaSemana);
+    const ocupados = obtenerCitasOcupadas()[fechaISO] || [];
+
+    contenedorHorarios.hidden = false;
+    labelHorarios.textContent = `Horarios para el ${fechaISO}:`;
+    horariosGrid.innerHTML = "";
+
+    horariosTotales.forEach(hora => {
+        const btnHora = document.createElement("button");
+        btnHora.type = "button";
+        btnHora.className = "hora-btn";
+        btnHora.textContent = hora;
+
+        if (ocupados.includes(hora)) {
+            btnHora.disabled = true;
+            btnHora.classList.add("ocupada");
+            btnHora.title = "Horario ya reservado";
+        } else {
+            if (inputHora.value === hora) {
+                btnHora.classList.add("seleccionada");
+            }
+            btnHora.addEventListener("click", () => {
+                inputHora.value = hora;
+                document.querySelectorAll(".hora-btn").forEach(b => b.classList.remove("seleccionada"));
+                btnHora.classList.add("seleccionada");
+                guardarAvance();
+            });
+        }
+
+        horariosGrid.appendChild(btnHora);
+    });
+}
+
+document.getElementById("mesAnterior").addEventListener("click", () => {
+    mesActual--;
+    if (mesActual < 0) {
+        mesActual = 11;
+        anioActual--;
+    }
+    renderizarCalendario();
+});
+
+document.getElementById("mesSiguiente").addEventListener("click", () => {
+    mesActual++;
+    if (mesActual > 11) {
+        mesActual = 0;
+        anioActual++;
+    }
+    renderizarCalendario();
+});
+
+
+// ==========================================
+// 2. MODELO ANATÓMICO Y MAGNITUD DEL DOLOR
+// ==========================================
+
+let vistaActualCuerpo = "frente";
+let puntosDolor = []; // { id, vista, zona, xPct, yPct }
+
+const mapaCuerpoWrapper = document.getElementById("mapaCuerpoWrapper");
+const listaZonas = document.getElementById("listaZonas");
+const sliderDolor = document.getElementById("nivelDolor");
+const textoDolor = document.getElementById("textoDolor");
+
+// Etiquetas adaptadas según vista Frente o Espalda
+const TRADUCCION_ZONA_ESPALDA = {
+    "Cabeza / Rostro": "Nuca / Cabeza posterior",
+    "Cuello / Cervicales": "Cervicales posteriores",
+    "Pecho / Espalda alta (Dorsal)": "Espalda alta / Omóplatos (Dorsal)",
+    "Abdomen / Zona Lumbar": "Espalda baja / Zona Lumbar",
+    "Cadera / Pelvis / Glúteos": "Glúteos / Sacro",
+    "Rodilla (lado izq. pantalla)": "Corva / Parte posterior rodilla izq.",
+    "Rodilla (lado der. pantalla)": "Corva / Parte posterior rodilla der."
+};
+
+document.querySelectorAll(".vista-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll(".vista-btn").forEach(b => b.classList.remove("activa"));
+        btn.classList.add("activa");
+        vistaActualCuerpo = btn.dataset.vista;
+        dibujarMarcadoresCuerpo();
+    });
+});
+
+mapaCuerpoWrapper.addEventListener("click", (e) => {
+    // Verificar si hizo clic dentro de una parte del SVG
+    const zonaEl = e.target.closest(".zona-cuerpo");
+    if (!zonaEl) return;
+
+    const rect = mapaCuerpoWrapper.getBoundingClientRect();
+    const xPct = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
+    const yPct = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
+
+    let nombreZona = zonaEl.dataset.zona;
+    if (vistaActualCuerpo === "espalda" && TRADUCCION_ZONA_ESPALDA[nombreZona]) {
+        nombreZona = TRADUCCION_ZONA_ESPALDA[nombreZona];
+    }
+
+    const nuevoPunto = {
+        id: Date.now(),
+        vista: vistaActualCuerpo,
+        zona: `${nombreZona} (${vistaActualCuerpo === "frente" ? "Frente" : "Espalda"})`,
+        xPct,
+        yPct
+    };
+
+    puntosDolor.push(nuevoPunto);
+    dibujarMarcadoresCuerpo();
+    actualizarListaZonas();
+    guardarAvance();
+});
+
+function dibujarMarcadoresCuerpo() {
+    // Eliminar marcadores previos
+    mapaCuerpoWrapper.querySelectorAll(".marcador-dolor").forEach(m => m.remove());
+
+    puntosDolor.forEach((punto, index) => {
+        if (punto.vista !== vistaActualCuerpo) return;
+
+        const pin = document.createElement("div");
+        pin.className = "marcador-dolor";
+        pin.style.left = punto.xPct + "%";
+        pin.style.top = punto.yPct + "%";
+        pin.textContent = index + 1;
+        pin.title = punto.zona;
+        mapaCuerpoWrapper.appendChild(pin);
+    });
+}
+
+function actualizarListaZonas() {
+    if (puntosDolor.length === 0) {
+        listaZonas.innerHTML = '<span style="font-size: 13px; color: #8294a5;">Ninguna zona marcada aún.</span>';
+        return;
+    }
+
+    listaZonas.innerHTML = "";
+    puntosDolor.forEach((punto, idx) => {
+        const chip = document.createElement("span");
+        chip.className = "chip-zona";
+        chip.innerHTML = `#${idx + 1} ${punto.zona} <button type="button" aria-label="Quitar zona">×</button>`;
+
+        chip.querySelector("button").addEventListener("click", () => {
+            puntosDolor = puntosDolor.filter(p => p.id !== punto.id);
+            dibujarMarcadoresCuerpo();
+            actualizarListaZonas();
+            guardarAvance();
+        });
+
+        listaZonas.appendChild(chip);
+    });
+}
+
+function actualizarIndicadorDolor() {
+    const val = parseInt(sliderDolor.value, 10);
+    let categoria = "Leve";
+    let color = "#37b6a0";
+
+    if (val >= 4 && val <= 7) {
+        categoria = "Moderado";
+        color = "#f59e0b";
+    } else if (val >= 8) {
+        categoria = "Severo";
+        color = "#e53935";
+    }
+
+    textoDolor.textContent = `${val} / 10 - ${categoria}`;
+    textoDolor.style.background = color;
+}
+
+sliderDolor.addEventListener("input", () => {
+    actualizarIndicadorDolor();
+    guardarAvance();
+});
+
+
+// ==========================================
+// 3. FORMULARIO, BORRADOR Y WHATSAPP
+// ==========================================
+
+const formulario = document.getElementById("formularioCita");
+const estadoCita = document.getElementById("estadoCita");
+const botonContinuar = document.getElementById("continuarCita");
+const botonLimpiar = document.getElementById("limpiarBorrador");
+
+const numeroConsultorio = "5217779697298";
+const CLAVE_BORRADOR = "drQuiroprax_borradorCita_v2";
+let urlWhatsAppPendiente = "";
+
+const campos = ["nombre", "telefono", "servicio", "fecha", "hora", "comentarios"];
+
+function obtenerDatos() {
+    const datos = {};
+    campos.forEach(id => {
+        datos[id] = document.getElementById(id).value;
+    });
+    datos.nivelDolor = sliderDolor.value;
+    datos.textoDolor = textoDolor.textContent;
+    datos.puntosDolor = puntosDolor;
+    return datos;
+}
+
+function mostrarEstado(mensaje, error = false) {
+    estadoCita.textContent = mensaje;
+    estadoCita.classList.toggle("error", error);
+    estadoCita.hidden = false;
+}
+
+function guardarAvance() {
+    try {
+        const datos = obtenerDatos();
+        const hayDatos =
+            datos.nombre.trim() !== "" ||
+            datos.telefono.trim() !== "" ||
+            datos.servicio !== "" ||
+            datos.fecha !== "" ||
+            datos.comentarios.trim() !== "" ||
+            puntosDolor.length > 0;
+
+        if (hayDatos) {
+            localStorage.setItem(CLAVE_BORRADOR, JSON.stringify(datos));
+            botonLimpiar.hidden = false;
+        } else {
+            localStorage.removeItem(CLAVE_BORRADOR);
+            botonLimpiar.hidden = true;
+        }
+    } catch (error) {
+        mostrarEstado("No fue posible guardar el avance.", true);
+    }
+}
+
+function recuperarAvance() {
+    try {
+        const guardado = localStorage.getItem(CLAVE_BORRADOR);
+        if (!guardado) return;
+
+        const datos = JSON.parse(guardado);
+        campos.forEach(id => {
+            if (typeof datos[id] === "string") {
+                document.getElementById(id).value = datos[id];
+            }
+        });
+
+        if (datos.nivelDolor) {
+            sliderDolor.value = datos.nivelDolor;
+            actualizarIndicadorDolor();
+        }
+
+        if (Array.isArray(datos.puntosDolor)) {
+            puntosDolor = datos.puntosDolor;
+            dibujarMarcadoresCuerpo();
+            actualizarListaZonas();
+        }
+
+        if (datos.fecha) {
+            const [y, m, d] = datos.fecha.split("-").map(Number);
+            const fechaObj = new Date(y, m - 1, d);
+            anioActual = y;
+            mesActual = m - 1;
+            renderizarCalendario();
+            renderizarHorarios(datos.fecha, fechaObj.getDay());
+        }
+
+        botonLimpiar.hidden = false;
+        mostrarEstado("Recuperamos tus datos guardados. Puedes continuar donde te quedaste.");
+    } catch (error) {
+        localStorage.removeItem(CLAVE_BORRADOR);
+    }
+}
+
+function crearMensajeWhatsApp(datos) {
+    const listaZonasTexto = datos.puntosDolor.length > 0
+        ? datos.puntosDolor.map((p, i) => `  ${i + 1}. ${p.zona}`).join("\n")
+        : "  No especificada en el mapa";
+
+    const mensaje = [
+        "Hola, Dr. Quiroprax. Deseo solicitar una cita.",
+        "",
+        " *Paciente:* " + datos.nombre,
+        " *Teléfono:* " + datos.telefono,
+        "*Servicio:* " + datos.servicio,
+        "*Fecha:* " + datos.fecha,
+        "*Horario:* " + datos.hora,
+        "",
+        " *Zonas de dolor / incomodidad:*",
+        listaZonasTexto,
+        "*Magnitud del dolor:* " + datos.textoDolor,
+        "",
+        "*Comentarios:* " + (datos.comentarios || "Sin comentarios")
+    ].join("\n");
+
+    return "https://wa.me/" + numeroConsultorio + "?text=" + encodeURIComponent(mensaje);
+}
+
+campos.forEach(id => {
+    const campo = document.getElementById(id);
+    campo.addEventListener("input", guardarAvance);
+    campo.addEventListener("change", guardarAvance);
+});
+
+// Inicializar componentes
+renderizarCalendario();
+actualizarIndicadorDolor();
+recuperarAvance();
+
+formulario.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!inputFecha.value || !inputHora.value) {
+        mostrarEstado("Por favor selecciona un día y un horario disponible en el calendario.", true);
+        document.querySelector(".calendario-box").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+    }
+
+    if (!formulario.reportValidity()) return;
+
+    const datos = obtenerDatos();
+
+    // Registrar horario como ocupado localmente para reflejarlo en el calendario
+    try {
+        const ocupadas = JSON.parse(localStorage.getItem(CLAVE_RESERVAS_SIMULADAS)) || {};
+        ocupadas[datos.fecha] = Array.from(new Set([...(ocupadas[datos.fecha] || []), datos.hora]));
+        localStorage.setItem(CLAVE_RESERVAS_SIMULADAS, JSON.stringify(ocupadas));
+        renderizarCalendario();
+        const [y, m, d] = datos.fecha.split("-").map(Number);
+        renderizarHorarios(datos.fecha, new Date(y, m - 1, d).getDay());
+    } catch (e) {}
+
+    urlWhatsAppPendiente = crearMensajeWhatsApp(datos);
+
+    mostrarEstado(
+        "¡Tu solicitud está lista para el " + datos.fecha + " a las " + datos.hora + "! " +
+        "Se abrirá WhatsApp. La cita quedará confirmada cuando el consultorio responda."
+    );
+
+    botonContinuar.hidden = false;
+    window.open(urlWhatsAppPendiente, "_blank", "noopener,noreferrer");
+});
+
+botonContinuar.addEventListener("click", function() {
+    if (!urlWhatsAppPendiente) {
+        if (!formulario.reportValidity()) return;
+        urlWhatsAppPendiente = crearMensajeWhatsApp(obtenerDatos());
+    }
+    window.open(urlWhatsAppPendiente, "_blank", "noopener,noreferrer");
+});
+
+botonLimpiar.addEventListener("click", function() {
+    if (!confirm("¿Deseas borrar los datos guardados y las zonas marcadas?")) return;
+
+    formulario.reset();
+    inputFecha.value = "";
+    inputHora.value = "";
+    puntosDolor = [];
+    sliderDolor.value = 3;
+
+    actualizarIndicadorDolor();
+    dibujarMarcadoresCuerpo();
+    actualizarListaZonas();
+    contenedorHorarios.hidden = true;
+    renderizarCalendario();
+
+    localStorage.removeItem(CLAVE_BORRADOR);
+    urlWhatsAppPendiente = "";
+    botonContinuar.hidden = true;
+    botonLimpiar.hidden = true;
+    estadoCita.hidden = true;
+});
+
+document.addEventListener("visibilitychange", function() {
+    if (document.visibilityState === "hidden") guardarAvance();
+});
+
+window.addEventListener("pagehide", guardarAvance);
+
+
+// ==========================================
+// 4. PANEL DE ACCESIBILIDAD Y LECTURA
+// ==========================================
+
+const panel = document.getElementById("panelAccesibilidad");
+const abrir = document.getElementById("abrirAccesibilidad");
+const cerrar = document.getElementById("cerrarAccesibilidad");
+
+abrir.addEventListener("click", function() {
+    panel.classList.add("abierto");
+    abrir.setAttribute("aria-expanded", "true");
+    cerrar.focus();
+});
+
+function cerrarPanel() {
+    panel.classList.remove("abierto");
+    abrir.setAttribute("aria-expanded", "false");
+    abrir.focus();
+}
+
+cerrar.addEventListener("click", cerrarPanel);
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape" && panel.classList.contains("abierto")) {
+        cerrarPanel();
+    }
+});
+
+document.querySelectorAll("[data-toggle]").forEach(btn => {
+    const clase = btn.dataset.toggle;
+    btn.addEventListener("click", function() {
+        const activo = document.body.classList.toggle(clase);
+        btn.classList.toggle("activa", activo);
+        btn.setAttribute("aria-pressed", String(activo));
+    });
+});
+
+document.querySelector('[data-action="descripciones"]')
+.addEventListener("click", function() {
+    const activo = document.body.classList.toggle("mostrar-alt");
+    document.querySelectorAll("img").forEach(img => {
+        let etiqueta = img.nextElementSibling;
+        if (!etiqueta || !etiqueta.classList.contains("etiqueta-alt")) {
+            etiqueta = document.createElement("span");
+            etiqueta.className = "etiqueta-alt";
+            img.insertAdjacentElement("afterend", etiqueta);
+        }
+        etiqueta.textContent = "Descripción: " + (img.alt || "Imagen sin descripción");
+    });
+    this.classList.toggle("activa", activo);
+    this.setAttribute("aria-pressed", String(activo));
+});
+
+document.querySelector('[data-action="silenciar"]')
+.addEventListener("click", function() {
+    const activo = document.body.classList.toggle("silenciar-medios");
+    this.classList.toggle("activa", activo);
+    this.setAttribute("aria-pressed", String(activo));
+    document.querySelectorAll("audio,video").forEach(medio => {
+        if (activo) medio.pause();
+    });
+});
+
+const resumen = document.getElementById("resumenAccesible");
+
+document.querySelector('[data-action="resumen"]')
+.addEventListener("click", function() {
+    const titulos = [
+        ...document.querySelectorAll("main h1,main h2,main h3")
+    ].map(h => h.textContent.trim()).filter(Boolean);
+
+    resumen.innerHTML =
+        "<strong>Resumen de la página</strong><ul>" +
+        titulos.map(t => "<li>" + t + "</li>").join("") +
+        "</ul>";
+
+    resumen.classList.toggle("visible");
+});
+
+document.querySelector('[data-action="teclado"]')
+.addEventListener("click", function() {
+    document.body.classList.toggle("teclado-virtual-activo");
+});
+
+document.getElementById("restablecerAccesibilidad")
+.addEventListener("click", function() {
+    const clases = [
+        "alto-contraste", "monocromatico", "monocromo", "lupa-activa",
+        "fuente-legible", "resaltar-enlaces", "resaltar-encabezados",
+        "resaltar-elementos", "botones-grandes", "modo-legible",
+        "texto-grande", "silenciar-medios", "mostrar-alt", "teclado-virtual-activo"
+    ];
+
+    document.body.classList.remove(...clases);
+    document.querySelectorAll(".opcion-accesibilidad").forEach(btn => {
+        btn.classList.remove("activa");
+        btn.setAttribute("aria-pressed", "false");
+    });
+
+    resumen.classList.remove("visible");
+    document.querySelectorAll(".etiqueta-alt").forEach(e => e.remove());
+});
+
+const botonLectura = document.getElementById("botonLectura");
+let leyendo = false;
+
+function textoDePagina() {
+    const principal = document.getElementById("contenidoPrincipal");
+    return principal.innerText.replace(/\s+/g, " ").trim();
+}
+
+function detenerLectura() {
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+    leyendo = false;
+    botonLectura.textContent = "🔊 Leer página";
+    botonLectura.setAttribute("aria-pressed", "false");
+}
+
+botonLectura.addEventListener("click", function() {
+    if (!("speechSynthesis" in window)) {
+        alert("Tu navegador no permite la lectura en voz alta.");
+        return;
+    }
+
+    if (leyendo) {
+        detenerLectura();
+        return;
+    }
+
+    const texto = textoDePagina();
+    if (!texto) return;
+
+    window.speechSynthesis.cancel();
+    const partes = texto.match(/[^.!?]+[.!?]*/g) || [texto];
+    let indice = 0;
+
+    leyendo = true;
+    botonLectura.textContent = "⏹ Detener lectura";
+    botonLectura.setAttribute("aria-pressed", "true");
+
+    function siguiente() {
+        if (!leyendo || indice >= partes.length) {
+            detenerLectura();
+            return;
+        }
+        const frase = partes[indice++].trim();
+        if (!frase) {
+            siguiente();
+            return;
+        }
+        const voz = new SpeechSynthesisUtterance(frase);
+        voz.lang = "es-MX";
+        voz.rate = 0.95;
+        voz.onend = siguiente;
+        voz.onerror = detenerLectura;
+        window.speechSynthesis.speak(voz);
+    }
+
+    siguiente();
+});
+
+document.getElementById("detenerLectura").addEventListener("click", detenerLectura);
+
+let campoActivo = null;
+
+document.addEventListener("focusin", function(event) {
+    if (event.target.matches("input[type='text'],input[type='tel'],textarea")) {
+        campoActivo = event.target;
+    }
+});
+
+document.querySelectorAll("#tecladoVirtual button").forEach(tecla => {
+    tecla.addEventListener("click", function() {
+        if (tecla.dataset.close) {
+            document.body.classList.remove("teclado-virtual-activo");
+            return;
+        }
+        if (!campoActivo) return;
+
+        const valor = tecla.dataset.space ? " " : tecla.textContent;
+        if (valor === "⌫") {
+            campoActivo.value = campoActivo.value.slice(0, -1);
+        } else {
+            campoActivo.value += valor;
+        }
+
+        campoActivo.dispatchEvent(new Event("input", { bubbles: true }));
+        campoActivo.focus();
+    });
+});
+</script>
+
+</body>
+</html>
